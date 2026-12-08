@@ -26,6 +26,36 @@
 @media(max-width:720px){.wrap{width:calc(100% - 34px)}.topin{justify-content:center;text-align:center}.topin span:last-child{display:none}.navin{height:68px}.menu{display:block}.navlinks{display:none;position:absolute;top:68px;left:0;right:0;background:var(--cream);padding:15px 22px 20px;flex-direction:column;align-items:stretch;border-bottom:1px solid var(--line);box-shadow:0 15px 25px #0001}.navlinks.open{display:flex}.navlinks a{font-size:.75rem;padding:7px 0}.hero{min-height:620px}.hero .wrap{padding:75px 0}.hero-note{display:none}.hero-proof{margin-top:45px;gap:13px}.section{padding:70px 0}.splithead{display:block}.micro-note{margin:0 0 28px}.planner-shell{grid-template-columns:1fr}.planner-aside{padding:25px 25px 20px}.planner-aside h3{font-size:1.8rem;margin:8px 0}.planner-aside p{max-width:520px;margin-bottom:8px}.planner-aside .progress{margin:13px 0 8px}.planner-main{padding:28px 22px}.step-pane h3{font-size:1.8rem}.eco-layout{grid-template-columns:1fr}.eco-visual{min-height:auto;padding:27px}.servicegrid,.insightgrid{grid-template-columns:1fr 1fr}.ctain{align-items:flex-start;flex-direction:column}.footgrid{grid-template-columns:1fr 1fr}.footgrid>div:first-child{grid-column:1/-1}}
 @media(max-width:480px){.hero h1{font-size:3.05rem}.hero-actions .btn{width:100%}.choice-grid,.fieldrow,.servicegrid,.insightgrid,.processgrid,.footgrid{grid-template-columns:1fr}.choice{min-height:76px}.eco-map{gap:8px}.eco-node{padding:13px 11px;min-height:83px}.footgrid>div:first-child{grid-column:auto}.footcopy{display:block}.footcopy span{display:block;margin-top:7px}.trustitems{gap:12px}.resulttop{display:block}.resultbadge{display:inline-block;margin-top:8px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Motion and portfolio presentation */
+:root{--motion-ease:cubic-bezier(.2,.7,.2,1)}
+.hero:before{animation:heroDrift 24s ease-in-out infinite alternate}
+.hero h1{animation:heroEnter .9s var(--motion-ease) both}
+.hero-copy,.hero-actions{animation:heroEnter .9s .14s var(--motion-ease) both}
+@keyframes heroDrift{from{transform:scale(1)}to{transform:scale(1.055)}}
+@keyframes heroEnter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s var(--motion-ease),transform .75s var(--motion-ease)}
+.reveal.is-visible{opacity:1;transform:none}
+.reveal-delay-1{transition-delay:.1s}.reveal-delay-2{transition-delay:.2s}.reveal-delay-3{transition-delay:.3s}
+.portfolio-strip{background:#f5f1e8;padding:86px 0}
+.portfolio-grid{display:grid;grid-template-columns:1.12fr .88fr .88fr;gap:14px}
+.portfolio-tile{position:relative;min-height:300px;overflow:hidden;background:#173b34;color:white;isolation:isolate}
+.portfolio-tile:first-child{min-height:410px;grid-row:span 2}
+.portfolio-tile img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;transition:transform .8s var(--motion-ease);z-index:-2}
+.portfolio-tile:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,25,21,.88),rgba(6,25,21,.03) 72%);z-index:-1}
+.portfolio-tile:hover img{transform:scale(1.07)}
+.portfolio-tile .tile-copy{position:absolute;left:23px;right:20px;bottom:22px}
+.portfolio-tile small{font:800 .59rem var(--display);letter-spacing:.16em;text-transform:uppercase;color:#ddc89d}
+.portfolio-tile h3{font:600 1.45rem var(--serif);margin:8px 0 5px}
+.portfolio-tile p{font-size:.7rem;color:#e0e6df;margin:0;max-width:380px}
+.portfolio-foot{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-top:24px}
+.portfolio-foot p{font-size:.72rem;color:var(--muted);margin:0;max-width:600px}
+.platform-ribbon{display:flex;justify-content:center;gap:clamp(18px,4vw,55px);flex-wrap:wrap;padding:23px 15px;background:#fffdf8;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.platform-ribbon span{font:800 .8rem var(--display);letter-spacing:.04em;color:#536158}
+@media(max-width:760px){.portfolio-grid{grid-template-columns:1fr 1fr}.portfolio-tile:first-child{grid-column:1/-1;grid-row:auto;min-height:320px}.portfolio-tile{min-height:230px}.portfolio-foot{align-items:flex-start;flex-direction:column}}
+@media(max-width:460px){.portfolio-grid{grid-template-columns:1fr}.portfolio-tile:first-child{grid-column:auto}.portfolio-tile{min-height:270px}}
+@media(prefers-reduced-motion:reduce){.hero:before,.hero h1,.hero-copy,.hero-actions{animation:none!important}.reveal{opacity:1;transform:none;transition:none}}
+
 </style>
 </head>
 <body>
@@ -45,6 +75,25 @@
 <div class="hero-proof"><span><b>01</b> Understand your needs</span><span><b>02</b> Find the right solution</span><span><b>03</b> Plan your next step</span></div>
 </div><div class="hero-note">Hospitality · Technology · Performance</div></section>
 <section class="trust"><div class="wrap trustin"><div class="trustlabel">One partner for your next step</div><div class="trustitems"><span>Property Operations</span><span>OTA & PMS</span><span>GDS Readiness</span><span>Hospitality Training</span></div></div></section>
+
+
+<section class="portfolio-strip" id="selected-work">
+ <div class="wrap">
+  <div class="splithead">
+   <div class="sectionhead reveal"><div class="eyebrow">Selected Work / Visual Scenarios</div><h2>Hospitality, seen from the inside.</h2><p>A visual look at the environments, workflows and distribution challenges ULLYA is built to support.</p></div>
+   <div class="micro-note reveal reveal-delay-1">Illustrative hospitality imagery and demonstration scenarios — not representations of named client projects.</div>
+  </div>
+  <div class="portfolio-grid">
+   <a class="portfolio-tile reveal" href="portfolio.html"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85" alt="Elegant hospitality interior with warm natural materials" loading="lazy"><div class="tile-copy"><small>01 / Property Experience</small><h3>Property presentation & guest journey</h3><p>Thoughtful property content, guest communication and operational consistency.</p></div></a>
+   <a class="portfolio-tile reveal reveal-delay-1" href="portfolio.html"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=85" alt="Resort swimming pool and hotel building" loading="lazy"><div class="tile-copy"><small>02 / OTA Distribution</small><h3>Digital shelf readiness</h3><p>Listing quality, rates and channel accuracy.</p></div></a>
+   <a class="portfolio-tile reveal reveal-delay-2" href="portfolio.html"><img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=900&q=85" alt="Boutique hotel exterior and pool" loading="lazy"><div class="tile-copy"><small>03 / Operations</small><h3>Property operations</h3><p>Reliable processes behind every stay.</p></div></a>
+   <a class="portfolio-tile reveal reveal-delay-1" href="portfolio.html"><img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=900&q=85" alt="Modern hotel lobby and reception" loading="lazy"><div class="tile-copy"><small>04 / Front Office</small><h3>Front office standards</h3><p>Clear workflows from arrival to departure.</p></div></a>
+   <a class="portfolio-tile reveal reveal-delay-2" href="portfolio.html"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85" alt="Professional workspace with laptop and desk" loading="lazy"><div class="tile-copy"><small>05 / Technology</small><h3>Systems & connectivity</h3><p>Practical coordination across hospitality tools.</p></div></a>
+  </div>
+  <div class="portfolio-foot reveal"><p>Project examples, screenshots and client identities are published only when the work and permission to display them are confirmed.</p><a class="btn dark" href="portfolio.html">Explore Portfolio ↗</a></div>
+ </div>
+</section>
+<div class="platform-ribbon" aria-label="Examples of online travel distribution channels"><span>Booking.com</span><span>Airbnb</span><span>Agoda</span><span>Expedia</span><span>GDS / Corporate</span></div>
 
 <section class="section planner" id="planner"><div class="wrap">
 <div class="splithead"><div class="sectionhead"><div class="eyebrow">Interactive solution planner</div><h2>What does your property need?</h2><p>Answer a few quick questions. We’ll map your priorities to relevant ULLYA services and show an indicative starting scope—without committing you to an order.</p></div><div class="micro-note">A guided discovery tool, not a live booking or system integration. Your final scope is confirmed after consultation.</div></div>
@@ -117,6 +166,12 @@ var menu=document.getElementById('menu'),nav=document.getElementById('navlinks')
 menu.addEventListener('click',function(){var open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',open?'true':'false');menu.textContent=open?'×':'☰';});
 nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰';});});
 document.getElementById('year').textContent=new Date().getFullYear();
+var revealItems=document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window){
+ var revealObserver=new IntersectionObserver(function(entries,observer){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}});},{threshold:.12,rootMargin:'0px 0px -35px 0px'});
+ revealItems.forEach(function(el){revealObserver.observe(el);});
+}else{revealItems.forEach(function(el){el.classList.add('is-visible');});}
+
 var data={property:'',goal:'',step:0};
 document.querySelectorAll('.choice').forEach(function(btn){btn.addEventListener('click',function(){var group=btn.dataset.group;document.querySelectorAll('.choice[data-group="'+group+'"]').forEach(function(b){b.classList.remove('selected');});btn.classList.add('selected');data[group]=btn.dataset.value;});});
 var panes=[].slice.call(document.querySelectorAll('.step-pane')),progress=[].slice.call(document.querySelectorAll('#progress i')),next=document.getElementById('next'),back=document.getElementById('back'),controls=document.getElementById('plannercontrols'),result=document.getElementById('resultbox');
