@@ -1,0 +1,54 @@
+<?php
+require __DIR__.'/db.php';
+cms_session();
+$method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+if ($method === 'GET') {
+  cms_json(['ok'=>true,'authenticated'=>!empty($_SESSION['cms_user_id']),'username'=>$_SESSION['cms_username'] ?? null,'csrf'=>$_SESSION['cms_csrf'] ?? null]);
+}
+if ($method !== 'POST') cms_json(['ok'=>false,'message'=>'Metode tidak didukung.'],405);
+$data = cms_input();
+$action = $data['action'] ?? 'login';
+if ($action === 'logout') {
+  if (!empty($_SESSION['cms_user_id'])) {
+    $token = $_SERVER['HTTP_X_CMS_CSRF'] ?? '';
+    if (empty($_SESSION['cms_csrf']) || !hash_equals($_SESSION['cms_csrf'],$token)) cms_json(['ok'=>false,'message'=>'Token keamanan tidak valid.'],403);
+  }
+  $_SESSION = [];
+  if (ini_get('session.use_cookies')) {
+    $p=session_get_cookie_params();
+    setcookie(session_name(),'',time()-42000,$p['path'],$p['domain'],$p['secure'],$p['httponly']);
+  }
+  session_destroy();
+  cms_json(['ok'=>true]);
+}
+if ($action === 'setup') {
+  $cfg = cms_config();
+  if (empty($cfg['setup_key']) || !hash_equals((string)$cfg['setup_key'],(string)($data['setup_key'] ?? ''))) cms_json(['ok'=>false,'message'=>'Kunci instalasi tidak sesuai.'],403);
+  $pdo = cms_db();
+  if ((int)$pdo->query('SELECT COUNT(*) FROM cms_users')->fetchColumn() > 0) cms_json(['ok'=>false,'message'=>'Administrator sudah dibuat. Setup hanya boleh dilakukan sekali.'],409);
+  $username = trim((string)($data['username'] ?? ''));
+  $password = (string)($data['password'] ?? '');
+  if (!preg_match('/^[a-zA-Z0-9._-]{4,80}$/',$username) || strlen($password)<12) cms_json(['ok'=>false,'message'=>'Username minimal 4 karakter dan password minimal 12 karakter.'],422);
+  $st=$pdo->prepare('INSERT INTO cms_users(username,password_hash) VALUES(?,?)');
+  $st->execute([$username,password_hash($password,PASSWORD_DEFAULT)]);
+  session_regenerate_id(true);
+  $_SESSION['cms_user_id']=(int)$pdo->lastInsertId();
+  $_SESSION['cms_username']=$username;
+  $_SESSION['cms_csrf']=bin2hex(random_bytes(32));
+  cms_json(['ok'=>true,'username'=>$username,'csrf'=>$_SESSION['cms_csrf']]);
+}
+if ($action === 'login') {
+  $pdo=cms_db();
+  $username=trim((string)($data['username'] ?? ''));
+  $password=(string)($data['password'] ?? '');
+  $st=$pdo->prepare('SELECT id,username,password_hash FROM cms_users WHERE username=? LIMIT 1');
+  $st->execute([$username]);$user=$st->fetch();
+  if (!$user || !password_verify($password,$user['password_hash'])) cms_json(['ok'=>false,'message'=>'Username atau password tidak cocok.'],401);
+  session_regenerate_id(true);
+  $_SESSION['cms_user_id']=(int)$user['id'];
+  $_SESSION['cms_username']=$user['username'];
+  $_SESSION['cms_csrf']=bin2hex(random_bytes(32));
+  $pdo->prepare('UPDATE cms_users SET last_login_at=NOW() WHERE id=?')->execute([$user['id']]);
+  cms_json(['ok'=>true,'username'=>$user['username'],'csrf'=>$_SESSION['cms_csrf']]);
+}
+cms_json(['ok'=>false,'message'=>'Aksi tidak dikenal.'],400);
