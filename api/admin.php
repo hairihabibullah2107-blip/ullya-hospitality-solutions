@@ -17,12 +17,17 @@ if ($action==='save_item') {
   if (!in_array($type,['service','price','portfolio','update','product'],true)) cms_json(['ok'=>false,'message'=>'Jenis konten tidak valid.'],422);
   $title=trim((string)($d['title'] ?? ''));
   if ($title==='') cms_json(['ok'=>false,'message'=>'Judul wajib diisi.'],422);
+  $slug=cms_slug((string)($d['slug'] ?? $title));
+  $category=trim((string)($d['category'] ?? ''));
+  $summary=trim((string)($d['summary'] ?? ''));
+  $body=trim((string)($d['body'] ?? ''));
+  $price=trim((string)($d['price'] ?? ''));
+  $currency=trim((string)($d['currency'] ?? 'USD'));
+  $billing=trim((string)($d['billing'] ?? ''));
+  $imagePath=trim((string)($d['image_path'] ?? ''));
+  if (strlen($title)>190 || strlen($slug)>190 || strlen($category)>120 || strlen($summary)>5000 || strlen($body)>50000 || strlen($price)>100 || strlen($currency)>12 || strlen($billing)>80 || strlen($imagePath)>500) cms_json(['ok'=>false,'message'=>'Ada kolom yang melebihi batas panjang. Periksa kembali isian konten.'],422);
   $fields=[
-    $type,$title,cms_slug((string)($d['slug'] ?? $title)),
-    trim((string)($d['category'] ?? '')),trim((string)($d['summary'] ?? '')),
-    trim((string)($d['body'] ?? '')),trim((string)($d['price'] ?? '')),
-    trim((string)($d['currency'] ?? 'USD')),trim((string)($d['billing'] ?? '')),
-    trim((string)($d['image_path'] ?? '')),
+    $type,$title,$slug,$category,$summary,$body,$price,$currency,$billing,$imagePath,
     in_array(($d['status'] ?? 'draft'),['draft','published'],true)?$d['status']:'draft',
     (int)($d['sort_order'] ?? 0)
   ];
@@ -44,7 +49,15 @@ if ($action==='delete_item') {
 if ($action==='save_settings') {
   $allowed=['site_name','hero_title','hero_description','contact_email','whatsapp','address','footer_description','announcement'];
   $st=$pdo->prepare('INSERT INTO cms_settings(setting_key,setting_value) VALUES(?,?) ON DUPLICATE KEY UPDATE setting_value=VALUES(setting_value)');
-  foreach($allowed as $key) if(array_key_exists($key,$d['settings'] ?? [])) $st->execute([$key,trim((string)$d['settings'][$key])]);
+  $values=$d['settings'] ?? [];
+  if (!is_array($values)) cms_json(['ok'=>false,'message'=>'Format pengaturan tidak valid.'],422);
+  foreach($allowed as $key) if(array_key_exists($key,$values)) {
+    $value=trim((string)$values[$key]);
+    if (strlen($value)>10000) cms_json(['ok'=>false,'message'=>'Ada informasi website yang terlalu panjang.'],422);
+    if ($key==='contact_email' && $value!=='' && !filter_var($value,FILTER_VALIDATE_EMAIL)) cms_json(['ok'=>false,'message'=>'Format email tidak valid.'],422);
+    if ($key==='whatsapp' && $value!=='' && !preg_match('/^[0-9+() .-]{8,24}$/',$value)) cms_json(['ok'=>false,'message'=>'Format WhatsApp tidak valid. Gunakan kode negara.'],422);
+    $st->execute([$key,$value]);
+  }
   cms_json(['ok'=>true,'message'=>'Informasi website berhasil diperbarui.']);
 }
 cms_json(['ok'=>false,'message'=>'Aksi tidak dikenal.'],400);
