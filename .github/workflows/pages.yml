@@ -34,7 +34,7 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           find assets -type f -name '*.js' -print0 | xargs -0 -n1 node --check
-          node --check <(sed -n '/<script>/,/<\\/script>/p' admin.html | sed '1d;$d')
+          python tests/check_inline_js.py admin.html
       - name: Audit HTML links and IDs
         run: python tests/check_site.py
 
