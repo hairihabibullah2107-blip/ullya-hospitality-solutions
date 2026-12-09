@@ -10,6 +10,8 @@ if ($method === 'GET') {
 if ($method !== 'POST') cms_json(['ok'=>false,'message'=>'Metode tidak didukung.'],405);
 $data = cms_input();
 $action = $data['action'] ?? 'login';
+$cfg = null;
+try { $cfg = cms_config(); } catch (Throwable $e) { cms_json(['ok'=>false,'message'=>'Konfigurasi CMS tidak tersedia.'],503); }
 if ($action === 'logout') {
   if (!empty($_SESSION['cms_user_id'])) {
     $token = $_SERVER['HTTP_X_CMS_CSRF'] ?? '';
@@ -24,15 +26,17 @@ if ($action === 'logout') {
   cms_json(['ok'=>true]);
 }
 if ($action === 'setup') {
-  $cfg = cms_config();
   if (empty($cfg['setup_key']) || !hash_equals((string)$cfg['setup_key'],(string)($data['setup_key'] ?? ''))) cms_json(['ok'=>false,'message'=>'Kunci instalasi tidak sesuai.'],403);
   $pdo = cms_db();
-  if ((int)$pdo->query('SELECT COUNT(*) FROM cms_users')->fetchColumn() > 0) cms_json(['ok'=>false,'message'=>'Administrator sudah dibuat. Setup hanya boleh dilakukan sekali.'],409);
+  $lock = $pdo->query("SELECT GET_LOCK('ullya_first_admin_setup',10)")->fetchColumn();
+  if ((int)$lock !== 1) cms_json(['ok'=>false,'message'=>'Aktivasi admin sedang diproses. Silakan coba kembali.'],503);
+  if ((int)$pdo->query('SELECT COUNT(*) FROM cms_users')->fetchColumn() > 0) { $pdo->query("SELECT RELEASE_LOCK('ullya_first_admin_setup')"); cms_json(['ok'=>false,'message'=>'Administrator sudah dibuat. Setup hanya boleh dilakukan sekali.'],409); }
   $username = trim((string)($data['username'] ?? ''));
   $pin = (string)($data['pin'] ?? '');
   if (!preg_match('/^[a-zA-Z0-9._-]{4,80}$/',$username) || !preg_match('/^[0-9]{6,12}$/',$pin)) cms_json(['ok'=>false,'message'=>'Username minimal 4 karakter dan PIN harus 6–12 digit angka.'],422);
   $st=$pdo->prepare('INSERT INTO cms_users(username,password_hash) VALUES(?,?)');
-  $st->execute([$username,password_hash($pin,PASSWORD_DEFAULT)]);
+  try { $st->execute([$username,password_hash($pin,PASSWORD_DEFAULT)]); } catch (Throwable $e) { $pdo->query("SELECT RELEASE_LOCK('ullya_first_admin_setup')"); cms_json(['ok'=>false,'message'=>'Gagal membuat administrator. Periksa username dan koneksi database.'],500); }
+  $pdo->query("SELECT RELEASE_LOCK('ullya_first_admin_setup')");
   session_regenerate_id(true);
   $_SESSION['cms_user_id']=(int)$pdo->lastInsertId();
   $_SESSION['cms_username']=$username;
@@ -61,9 +65,18 @@ if ($action === 'login') {
   $pdo=cms_db();
   $username=trim((string)($data['username'] ?? ''));
   $password=(string)($data['password'] ?? '');
+  $ipHash=hash_hmac('sha256',(string)($_SERVER['REMOTE_ADDR'] ?? 'unknown'),(string)($cfg['setup_key'] ?? 'ullya-local'));
+  $pdo->exec('DELETE FROM cms_login_attempts WHERE attempted_at < (NOW() - INTERVAL 1 DAY)');
+  $limit=$pdo->prepare('SELECT COUNT(*) FROM cms_login_attempts WHERE ip_hash=? AND attempted_at >= (NOW() - INTERVAL 15 MINUTE)');
+  $limit->execute([$ipHash]);
+  if ((int)$limit->fetchColumn() >= 10) cms_json(['ok'=>false,'message'=>'Terlalu banyak percobaan login. Tunggu 15 menit sebelum mencoba kembali.'],429);
   $st=$pdo->prepare('SELECT id,username,password_hash FROM cms_users WHERE username=? LIMIT 1');
   $st->execute([$username]);$user=$st->fetch();
-  if (!$user || !password_verify($password,$user['password_hash'])) cms_json(['ok'=>false,'message'=>'Username atau password tidak cocok.'],401);
+  if (!$user || !password_verify($password,$user['password_hash'])) {
+    $attempt=$pdo->prepare('INSERT INTO cms_login_attempts(ip_hash,attempted_at) VALUES(?,NOW())');$attempt->execute([$ipHash]);
+    cms_json(['ok'=>false,'message'=>'Username atau PIN tidak cocok.'],401);
+  }
+  $clear=$pdo->prepare('DELETE FROM cms_login_attempts WHERE ip_hash=?');$clear->execute([$ipHash]);
   session_regenerate_id(true);
   $_SESSION['cms_user_id']=(int)$user['id'];
   $_SESSION['cms_username']=$user['username'];
