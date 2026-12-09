@@ -91,7 +91,7 @@ You can test the complete PHP + MySQL CMS on your own computer first. No paid ho
 2. Copy the repository website folder into XAMPP's `htdocs`, for example `htdocs/ullya-hospitality-solutions/`.
 3. Open phpMyAdmin at `http://localhost/phpmyadmin`, create a database named `ullya_cms`, then import `database/install.sql`.
 4. Copy `private/config.example.php` to `private/config.php`. For a local-only test, set the database name to `ullya_cms`, database user to `root`, password to an empty string if that is your local XAMPP default, and set a long random local setup key. Never commit `private/config.php` to GitHub.
-5. Open `http://localhost/ullya-hospitality-solutions/admin.html`, choose **Aktivasi admin pertama kali**, and create a temporary test account. Suggested local-only test credentials: username `ullyatest`, PIN `246810`. Do not reuse this PIN on a public website.
+5. Open `http://localhost/ullya-hospitality-solutions/admin.html`, choose **Aktivasi admin pertama kali**, and create a temporary test account with your own local-only username and PIN. Never publish test credentials or reuse them on a public website.
 6. Test every admin action, then verify that published changes appear on the public pages served from the same local folder.
 7. After testing, delete the test database and local test credentials. When moving to production, create a new unique administrator username and PIN.
 
