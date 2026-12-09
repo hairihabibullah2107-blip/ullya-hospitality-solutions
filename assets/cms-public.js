@@ -11,7 +11,7 @@ if(['index.html','pricing.html'].includes(page))add(['price'],'INVESTMENT & PACK
 if(['index.html','portfolio.html'].includes(page))add(['portfolio'],'SELECTED WORK','Portfolio & property highlights');
 if(['index.html','academy.html'].includes(page))add(['product'],'ULLYA ACADEMY','Learning & digital products');
 if(['index.html','about.html','academy.html'].includes(page))add(['update'],'NEWS & INSIGHTS','Latest from ULLYA');
-const footer=document.querySelector('footer');sections.forEach(sec=>footer?footer.parentNode.insertBefore(sec,footer):document.body.append(sec));
+const footer=document.querySelector('footer');sections.forEach(sec=>footer?footer.parentNode.insertBefore(sec,footer):document.body.append(sec));if(footer&&!footer.querySelector('.cms-admin-shortcut')){const link=el('a','cms-admin-shortcut','♙');link.href='admin.html';link.title='Admin';link.setAttribute('aria-label','Admin dashboard');link.style.cssText='display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;margin-left:12px;border:1px solid currentColor;border-radius:50%;font-size:12px;opacity:.45';footer.append(link)}
 if(s.hero_title){const h=document.querySelector('.hero h1');if(h)h.textContent=s.hero_title}
 if(s.hero_description){const p=document.querySelector('.hero .hero-copy,.hero p');if(p)p.textContent=s.hero_description}
 if(s.contact_email)document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{a.href='mailto:'+s.contact_email;a.textContent=s.contact_email});
