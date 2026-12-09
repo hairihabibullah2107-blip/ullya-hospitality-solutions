@@ -3,7 +3,9 @@ require __DIR__.'/db.php';
 cms_session();
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 if ($method === 'GET') {
-  cms_json(['ok'=>true,'authenticated'=>!empty($_SESSION['cms_user_id']),'username'=>$_SESSION['cms_username'] ?? null,'csrf'=>$_SESSION['cms_csrf'] ?? null]);
+  $configured = false;
+  try { $configured = (int)cms_db()->query('SELECT COUNT(*) FROM cms_users')->fetchColumn() > 0; } catch (Throwable $e) { $configured = false; }
+  cms_json(['ok'=>true,'configured'=>$configured,'authenticated'=>!empty($_SESSION['cms_user_id']),'username'=>$_SESSION['cms_username'] ?? null,'csrf'=>$_SESSION['cms_csrf'] ?? null]);
 }
 if ($method !== 'POST') cms_json(['ok'=>false,'message'=>'Metode tidak didukung.'],405);
 $data = cms_input();
