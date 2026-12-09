@@ -39,7 +39,7 @@ https://hairihabibullah2107-blip.github.io/ullya-hospitality-solutions/
 4. Add approved real client work only when supporting evidence and publication permission are available.
 5. Connect a secure form backend/CRM if inquiries should be stored and routed automatically.
 6. Add a privacy notice and consent wording before collecting personal information.
-7. Configure a real, authenticated admin system before enabling content editing. `admin.html` is currently an information page, not an authenticated dashboard.
+7. Complete a live end-to-end test of the authenticated admin dashboard on PHP + MySQL before launch. GitHub Pages preview cannot run the CMS backend.
 
 ## Technical notes
 - Static HTML, CSS and JavaScript; no build step required.
@@ -64,7 +64,7 @@ Official references:
 
 ## ULLYA Admin CMS (Hostinger PHP + MySQL)
 
-The repository now includes a Hostinger-ready CMS foundation:
+The repository now includes a CMS implementation intended for Hostinger PHP + MySQL. It still requires local and target-host end-to-end verification before production use:
 - `admin.html`: password-protected content dashboard.
 - `api/`: PHP authentication, content, upload and admin endpoints.
 - `database/install.sql`: MySQL tables.
@@ -78,7 +78,8 @@ The repository now includes a Hostinger-ready CMS foundation:
 3. Upload the website files to the hosting document root (usually `public_html`). Do not upload `private/config.example.php` as live credentials.
 4. Copy `private/config.example.php` to `private/config.php` on the server. Fill in the Hostinger database host, database name, database user, database password, and a long random setup key. Keep the `private/` directory protected.
 5. Make sure `api/` and `uploads/` are writable only as required by PHP; keep PHP execution disabled in `uploads/`.
-6. Open `/admin.html`, choose “Aktivasi admin pertama kali”, and create a unique username and password (minimum 12 characters). Setup is intended to run only once.
+6. Open `/admin.html`, choose “Aktivasi admin pertama kali”, and create a unique username and temporary PIN (6–12 digits). Setup is intended to run only once.
+7. Change the temporary credentials from Informasi Website → Keamanan akun administrator before launch.
 8. Test login, create a draft service, upload an image, publish a test update, and verify it appears on the public pages. Remove test content before launch.
 9. Enable HTTPS in hPanel and use the website only over HTTPS.
 
