@@ -7,14 +7,18 @@ const siteFooter=document.querySelector('footer');if(siteFooter&&!siteFooter.que
 fetch('api/content.php',{credentials:'same-origin',cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d?.ok)return;const items=d.items||[],s=d.settings||{};if(s.announcement){const n=el('div','cms-announcement',s.announcement);document.body.insertBefore(n,document.body.firstChild)}
 const sections=[];
 const add=(types,kicker,title)=>{const rows=items.filter(x=>types.includes(x.type)&&x.status==='published').sort((a,b)=>(+a.sort_order)-(+b.sort_order));if(!rows.length)return;const sec=el('section','cms-public-section');sec.append(el('div','cms-kicker',kicker),el('h2','',title));const grid=el('div','cms-public-grid');rows.forEach(x=>{const card=el('article','cms-public-card');if(x.image_path)card.append(img(x.image_path,x.title));card.append(el('div','cms-kicker',x.category||kicker),el('h3','',x.title));if(x.summary)card.append(el('p','',x.summary));if(x.body){const ul=el('ul');x.body.split(/\r?\n/).filter(Boolean).forEach(line=>ul.append(el('li','',line)));card.append(ul)}if(x.price)card.append(el('div','cms-price',(x.currency==='IDR'?'Rp ':x.currency==='USD'?'$':x.currency+' ')+x.price+(x.billing?' / '+x.billing:'')));grid.append(card)});sec.append(grid);sections.push(sec)};
-if(['index.html','services.html'].includes(page))add(['service'],'ULLYA SERVICES','Solutions for your property');
-if(['index.html','pricing.html'].includes(page))add(['price'],'INVESTMENT & PACKAGES','Clear service packages');
-if(['index.html','portfolio.html'].includes(page))add(['portfolio'],'SELECTED WORK','Portfolio & property highlights');
-if(['index.html','academy.html'].includes(page))add(['product'],'ULLYA ACADEMY','Learning & digital products');
-if(['index.html','about.html','academy.html'].includes(page))add(['update'],'NEWS & INSIGHTS','Latest from ULLYA');
+if(['index.html','services.html'].includes(page))add(['service'],'ULLYA SERVICES',s.services_heading||'Solutions for your property');
+if(['index.html','pricing.html'].includes(page))add(['price'],'INVESTMENT & PACKAGES',s.pricing_heading||'Clear service packages');
+if(['index.html','portfolio.html'].includes(page))add(['portfolio'],'SELECTED WORK',s.portfolio_heading||'Portfolio & property highlights');
+if(['index.html','academy.html'].includes(page))add(['product'],'ULLYA ACADEMY',s.academy_heading||'Learning & digital products');
+if(['index.html','about.html','academy.html'].includes(page))add(['update'],'NEWS & INSIGHTS',s.updates_heading||'Latest from ULLYA');
 const footer=document.querySelector('footer');sections.forEach(sec=>footer?footer.parentNode.insertBefore(sec,footer):document.body.append(sec));if(footer&&!footer.querySelector('.cms-admin-shortcut')){const link=el('a','cms-admin-shortcut','🔒');link.href='admin.html';link.title='Admin';link.setAttribute('aria-label','Admin dashboard');link.style.cssText='display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;margin-left:12px;border:1px solid currentColor;border-radius:50%;font-size:12px;opacity:.45';footer.append(link)}
 if(s.hero_title){const h=document.querySelector('.hero h1');if(h)h.textContent=s.hero_title}
 if(s.hero_description){const p=document.querySelector('.hero .hero-copy,.hero p');if(p)p.textContent=s.hero_description}
+if(s.hero_image_url){const hero=document.querySelector('.hero');if(hero){hero.style.backgroundImage='linear-gradient(90deg,rgba(10,35,29,.88),rgba(10,35,29,.48)),url('+JSON.stringify(s.hero_image_url)+')';hero.style.backgroundSize='cover';hero.style.backgroundPosition='center'}}
+if(s.site_name){document.querySelectorAll('.footer-brand img').forEach(img=>img.alt=s.site_name);document.querySelectorAll('.footer-brand').forEach(a=>a.setAttribute('aria-label',s.site_name+' home'));document.title=document.title.replace(/ULLYA Hospitality Solutions/g,s.site_name)}
+if(s.footer_description){const footer=document.querySelector('footer');const p=footer?.querySelector('.footgrid p, .foot p');if(p)p.textContent=s.footer_description}
+if(s.address){document.querySelectorAll('[data-cms-address]').forEach(n=>n.textContent=s.address)}
 if(s.contact_email)document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{a.href='mailto:'+s.contact_email;a.textContent=s.contact_email});
 if(s.whatsapp){const n=s.whatsapp.replace(/\D/g,'');document.querySelectorAll('a[href*="wa.me"],a[href*="api.whatsapp.com"]').forEach(a=>a.href='https://wa.me/'+n)}
 }).catch(()=>{});
