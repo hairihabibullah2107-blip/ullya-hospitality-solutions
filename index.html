@@ -56,9 +56,9 @@
 @media(max-width:460px){.portfolio-grid{grid-template-columns:1fr}.portfolio-tile:first-child{grid-column:auto}.portfolio-tile{min-height:270px}}
 @media(prefers-reduced-motion:reduce){.hero:before,.hero h1,.hero-copy,.hero-actions{animation:none!important}.reveal{opacity:1;transform:none;transition:none}}
 
-.navin{height:112px}.brandmark,.mark{width:68px;height:100px;max-width:none;object-fit:contain;object-position:center;display:block;flex:0 0 auto}.brand{gap:0}.brand strong,.brand small{display:none}@media(max-width:720px){.navin{height:92px}.brandmark,.mark{width:62px;height:88px}.navlinks{top:92px}}
+.navlinks{top:92px}}
 
-.js-scroll-ready .scroll-in{opacity:1;transform:none;transition:none}.scroll-progress{display:none}}
+
 
 
 /* ULLYA scroll motion system */
@@ -67,10 +67,10 @@ html{scroll-behavior:smooth;scroll-padding-top:100px}
 .js-scroll-ready .scroll-in{opacity:0;transform:translate3d(0,28px,0);transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1);transition-delay:var(--scroll-delay,0ms)}
 .js-scroll-ready .scroll-in.from-left{transform:translate3d(-34px,0,0)}.js-scroll-ready .scroll-in.from-right{transform:translate3d(34px,0,0)}.js-scroll-ready .scroll-in.is-visible{opacity:1;transform:translate3d(0,0,0)}
 .scroll-stagger>*:nth-child(2){--scroll-delay:90ms}.scroll-stagger>*:nth-child(3){--scroll-delay:160ms}.scroll-stagger>*:nth-child(4){--scroll-delay:230ms}.scroll-stagger>*:nth-child(5){--scroll-delay:300ms}.scroll-stagger>*:nth-child(6){--scroll-delay:370ms}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js-scroll-ready .scroll-in{opacity:1;transform:none;transition:none}.scroll-progress{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
 
 
-.admin-lock{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;margin-left:14px;border:1px solid rgba(255,255,255,.18);border-radius:50%;color:inherit;text-decoration:none;font-size:11px;opacity:.48;transition:opacity .25s,transform .25s}.admin-lock:hover{opacity:1;transform:translateY(-2px)}
+
 
 .admin-lock{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;margin-left:14px;border:1px solid rgba(255,255,255,.18);border-radius:50%;color:inherit;text-decoration:none;font-size:11px;opacity:.48;transition:opacity .25s,transform .25s}.admin-lock:hover{opacity:1;transform:translateY(-2px)}
 
@@ -82,6 +82,28 @@ html{scroll-behavior:smooth;scroll-padding-top:100px}
 .footer-brand .brand-logo{width:48px;height:48px;object-fit:contain;filter:brightness(0) invert(1)}
 .logo-solid-white{filter:brightness(0) invert(1)!important}.logo-solid-black{filter:brightness(0)!important}
 @media(max-width:720px){.brand-lockup .brand-logo{width:176px;max-height:48px}.footer-brand .brand-logo{width:46px;height:46px}}
+
+
+/* ULLYA final responsive layout and accessibility refinements */
+.nav{z-index:100}
+.navin{height:78px!important;min-height:78px!important}
+.brand-lockup{flex-shrink:0}
+.brand-lockup .brand-logo{width:clamp(176px,19vw,224px);height:auto;max-height:54px}
+.menu{width:44px;height:44px;display:none;align-items:center;justify-content:center;border:1px solid rgba(23,59,52,.16);border-radius:50%;background:transparent;color:var(--g);cursor:pointer}
+.links a[aria-current="page"],.navlinks a[aria-current="page"]{color:#a88955;font-weight:800}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #c9ad7b;outline-offset:3px}
+img{max-width:100%}
+@media(max-width:800px){
+ .navin{height:72px!important;min-height:72px!important}
+ .menu{display:inline-flex!important}
+ .navlinks,.links{display:none;position:absolute;top:72px!important;left:0;right:0;z-index:101;background:#f6f2e9;padding:14px 22px 20px;flex-direction:column;align-items:stretch;gap:2px;border-bottom:1px solid rgba(23,59,52,.14);box-shadow:0 18px 30px rgba(10,35,29,.12)}
+ .navlinks.open,.links.open{display:flex}
+ .navlinks a,.links a{display:block;padding:12px 4px;font-size:.78rem}
+ .navcta{display:none!important}
+ .brand-lockup .brand-logo{width:178px;max-height:48px}
+}
+@media(max-width:380px){.brand-lockup .brand-logo{width:156px;max-height:44px}.navin{gap:8px}}
+@media(prefers-reduced-motion:reduce){.brand-logo{transition:none!important}}
 
 </style>
 <link rel="icon" type="image/svg+xml" href="assets/ullya-symbol.svg"><meta name="application-name" content="ULLYA Hospitality Solutions"></head>
@@ -269,13 +291,44 @@ document.querySelectorAll('.eco-node').forEach(function(btn){btn.addEventListene
   document.querySelectorAll('.scroll-in').forEach(function(el){observer.observe(el);});
 })();
 </script>
-<script id="ullya-logo-theme">
+
+<script id="ullya-site-polish">
 (function(){
- function luminance(rgb){var m=rgb.match(/[\\d.]+/g);if(!m||m.length<3)return 1;var c=m.slice(0,3).map(Number).map(function(v){v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
- function theme(img){var el=img.parentElement;while(el&&el!==document.body){var bg=getComputedStyle(el).backgroundColor;if(bg&&bg!=='transparent'&&!bg.includes('rgba(0, 0, 0, 0)')){img.classList.toggle('logo-on-dark',luminance(bg)<.38);return}el=el.parentElement}img.classList.remove('logo-on-dark')}
- function apply(){document.querySelectorAll('.brand-logo.logo-auto').forEach(theme)}
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
- window.addEventListener('resize',apply,{passive:true});
+ 'use strict';
+ var menu=document.getElementById('menu');
+ var nav=document.getElementById('navlinks')||document.getElementById('links');
+ if(menu&&nav){
+  function setOpen(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open?'true':'false');menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');menu.textContent=open?'×':'☰';}
+  menu.addEventListener('click',function(){setOpen(menu.getAttribute('aria-expanded')!=='true');});
+  nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setOpen(false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false);});
+  document.addEventListener('click',function(e){if(menu.getAttribute('aria-expanded')==='true'&&!nav.contains(e.target)&&!menu.contains(e.target))setOpen(false);});
+ }
+ var path=location.pathname.split('/').pop()||'index.html';
+ document.querySelectorAll('.links a,.navlinks a').forEach(function(a){
+  var href=a.getAttribute('href')||'';
+  if(href===path){a.setAttribute('aria-current','page');}
+ });
+ function luminance(rgb){
+  var m=rgb.match(/[0-9.]+/g);if(!m||m.length<3)return 1;
+  var c=m.slice(0,3).map(Number).map(function(v){v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2);});
+  return .2126*c[0]+.7152*c[1]+.0722*c[2];
+ }
+ function updateLogoTheme(){
+  document.querySelectorAll('.brand-logo.logo-auto').forEach(function(img){
+   var el=img.parentElement;
+   while(el&&el!==document.body){
+    var bg=getComputedStyle(el).backgroundColor;
+    if(bg&&bg!=='transparent'&&!bg.includes('rgba(0, 0, 0, 0)')){
+     img.classList.toggle('logo-on-dark',luminance(bg)<.38);return;
+    }
+    el=el.parentElement;
+   }
+   img.classList.remove('logo-on-dark');
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',updateLogoTheme);else updateLogoTheme();
+ window.addEventListener('resize',updateLogoTheme,{passive:true});
 })();
 </script>
 </body></html>
