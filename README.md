@@ -46,3 +46,18 @@ https://hairihabibullah2107-blip.github.io/ullya-hospitality-solutions/
 - The Property Solution Planner and contact message preparation run in the visitor's browser only.
 - The contact form copies an inquiry message locally; it does not deliver or store submissions on a server.
 - Google Fonts and Unsplash imagery load externally and require an internet connection.
+
+## Typography and font licensing
+All website pages use typefaces loaded from the official Google Fonts CSS API:
+- **Playfair Display** — editorial headlines and prominent titles.
+- **Manrope** — navigation, labels and selected interface headings.
+- **DM Sans** — body copy, forms and general interface text.
+
+The font families are open-source and published under the SIL Open Font License (OFL) 1.1. The font files are served by Google Fonts; this repository does not bundle modified or redistributed font binaries. Each font family remains subject to its own license text and conditions. The OFL permits embedding and use with software, including websites, subject to its terms; font software itself must not be sold on its own.
+
+Official references:
+- Google Fonts license guidance: https://googlefonts.github.io/gf-guide/license-file
+- DM Sans source and license: https://github.com/googlefonts/dm-fonts
+- Manrope source and license: https://github.com/googlefonts/manrope
+- Playfair Display source and license: https://github.com/clauseggers/Playfair-Display
+
