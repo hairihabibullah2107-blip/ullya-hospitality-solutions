@@ -25,10 +25,23 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+      - name: Prepare static website (exclude PHP backend and private files)
+        run: |
+          mkdir -p _site
+          rsync -av ./ _site/ \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='_site/' \
+            --exclude='api/' \
+            --exclude='database/' \
+            --exclude='private/' \
+            --exclude='uploads/' \
+            --exclude='.htaccess' \
+            --exclude='README.md'
       - name: Upload website files
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
