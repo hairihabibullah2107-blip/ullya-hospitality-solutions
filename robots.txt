@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+
+Sitemap: https://hairihabibullah2107-blip.github.io/ullya-hospitality-solutions/sitemap.xml
