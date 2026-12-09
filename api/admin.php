@@ -55,7 +55,7 @@ if ($action==='save_settings') {
     $value=trim((string)$values[$key]);
     if (strlen($value)>10000) cms_json(['ok'=>false,'message'=>'Ada informasi website yang terlalu panjang.'],422);
     if ($key==='contact_email' && $value!=='' && !filter_var($value,FILTER_VALIDATE_EMAIL)) cms_json(['ok'=>false,'message'=>'Format email tidak valid.'],422);
-    if ($key==='hero_image_url' && $value!=='' && (!filter_var($value,FILTER_VALIDATE_URL) || !preg_match('/^https?:\\/\\//i',$value))) cms_json(['ok'=>false,'message'=>'URL gambar utama harus berupa URL publik HTTP atau HTTPS.'],422);
+    if ($key==='hero_image_url' && $value!=='' && !preg_match('#^uploads/[0-9]{4}/[0-9]{2}/[a-f0-9]{32}\\.(jpg|png|webp)$#',$value)) cms_json(['ok'=>false,'message'=>'Foto utama harus diunggah melalui dashboard.'],422);
     if ($key==='whatsapp' && $value!=='' && !preg_match('/^[0-9+() .-]{8,24}$/',$value)) cms_json(['ok'=>false,'message'=>'Format WhatsApp tidak valid. Gunakan kode negara.'],422);
     $st->execute([$key,$value]);
   }
