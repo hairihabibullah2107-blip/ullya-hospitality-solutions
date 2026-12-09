@@ -61,3 +61,36 @@ Official references:
 - Manrope source and license: https://github.com/googlefonts/manrope
 - Playfair Display source and license: https://github.com/clauseggers/Playfair-Display
 
+
+## ULLYA Admin CMS (Hostinger PHP + MySQL)
+
+The repository now includes a Hostinger-ready CMS foundation:
+- `admin.html`: password-protected content dashboard.
+- `api/`: PHP authentication, content, upload and admin endpoints.
+- `database/install.sql`: MySQL tables.
+- `private/config.example.php`: configuration template; keep the real `private/config.php` outside public Git.
+- `uploads/`: uploaded portfolio and product images.
+- `assets/cms-public.js`: reads published CMS content and renders it on public pages when the site is served from a PHP-enabled host.
+
+### Required deployment steps
+1. Purchase/activate Hostinger web hosting with PHP 8.1+ and MySQL/MariaDB. GitHub Pages alone cannot run this CMS.
+2. Create a MySQL database and database user in hPanel. Import `database/install.sql` using phpMyAdmin.
+3. Upload the website files to the hosting document root (usually `public_html`). Do not upload `private/config.example.php` as live credentials.
+4. Copy `private/config.example.php` to `private/config.php` on the server. Fill in the Hostinger database host, database name, database user, database password, and a long random setup key. Keep the `private/` directory protected.
+5. Make sure `api/` and `uploads/` are writable only as required by PHP; keep PHP execution disabled in `uploads/`.
+6. Open `/admin.html`, choose “Aktivasi admin pertama kali”, and create a unique username and password (minimum 12 characters). Setup is intended to run only once.
+7. Test login, create a draft service, upload an image, publish a test update, and verify it appears on the public pages. Remove test content before launch.
+8. Enable HTTPS in hPanel and use the website only over HTTPS.
+
+### Important deployment boundary
+The GitHub Pages URL is static hosting and cannot execute the PHP API or persist content in MySQL. Until the same site is uploaded to Hostinger and configured, the admin dashboard will show that the CMS is not active and the public website will continue to show its existing static content. The repository does not contain production database credentials or an administrator password.
+
+### CMS content types
+- Services: service title, category, summary and detailed bullet points.
+- Pricing: package title, price, currency and billing period.
+- Products / Academy: learning products, modules and course pricing.
+- Portfolio: project image, title, category and description.
+- Updates: announcements and news.
+- Website information: homepage headline/description, email, WhatsApp, address, footer text and announcement banner.
+
+Uploaded image types are limited to JPEG, PNG and WebP, up to 5 MB per image. The dashboard supports draft/published status, edit and delete operations. Published CMS entries are displayed in the corresponding public-page content sections; the original static page sections remain intact.
