@@ -82,6 +82,20 @@ The repository now includes a Hostinger-ready CMS foundation:
 8. Test login, create a draft service, upload an image, publish a test update, and verify it appears on the public pages. Remove test content before launch.
 9. Enable HTTPS in hPanel and use the website only over HTTPS.
 
+### Free local testing before buying hosting
+
+You can test the complete PHP + MySQL CMS on your own computer first. No paid hosting is needed for this stage.
+
+1. Install **XAMPP** (Apache, PHP and MariaDB) on your computer and start Apache + MySQL.
+2. Copy the repository website folder into XAMPP's `htdocs`, for example `htdocs/ullya-hospitality-solutions/`.
+3. Open phpMyAdmin at `http://localhost/phpmyadmin`, create a database named `ullya_cms`, then import `database/install.sql`.
+4. Copy `private/config.example.php` to `private/config.php`. For a local-only test, set the database name to `ullya_cms`, database user to `root`, password to an empty string if that is your local XAMPP default, and set a long random local setup key. Never commit `private/config.php` to GitHub.
+5. Open `http://localhost/ullya-hospitality-solutions/admin.html`, choose **Aktivasi admin pertama kali**, and create a temporary test account. Suggested local-only test credentials: username `ullyatest`, PIN `246810`. Do not reuse this PIN on a public website.
+6. Test every admin action, then verify that published changes appear on the public pages served from the same local folder.
+7. After testing, delete the test database and local test credentials. When moving to production, create a new unique administrator username and PIN.
+
+The GitHub Pages preview can still be used to inspect the public static pages, but its admin CMS cannot save data because Pages does not execute PHP. The local XAMPP test is the no-cost way to validate the admin + database workflow before paying for hosting.
+
 ### Important deployment boundary
 The GitHub Pages URL is static hosting and cannot execute the PHP API or persist content in MySQL. Until the same site is uploaded to Hostinger and configured, the admin dashboard will show that the CMS is not active and the public website will continue to show its existing static content. The repository does not contain production database credentials, a default administrator account, or a reusable test PIN. Create the first administrator through the one-time setup screen.
 
