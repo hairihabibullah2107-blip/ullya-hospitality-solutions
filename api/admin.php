@@ -47,7 +47,7 @@ if ($action==='delete_item') {
   cms_json(['ok'=>true,'message'=>'Konten berhasil dihapus.']);
 }
 if ($action==='save_settings') {
-  $allowed=['site_name','hero_title','hero_description','contact_email','whatsapp','address','footer_description','announcement'];
+  $allowed=['site_name','hero_title','hero_description','contact_email','whatsapp','address','footer_description','announcement','hero_image_url','services_heading','pricing_heading','portfolio_heading','academy_heading','updates_heading'];
   $st=$pdo->prepare('INSERT INTO cms_settings(setting_key,setting_value) VALUES(?,?) ON DUPLICATE KEY UPDATE setting_value=VALUES(setting_value)');
   $values=$d['settings'] ?? [];
   if (!is_array($values)) cms_json(['ok'=>false,'message'=>'Format pengaturan tidak valid.'],422);
@@ -55,6 +55,7 @@ if ($action==='save_settings') {
     $value=trim((string)$values[$key]);
     if (strlen($value)>10000) cms_json(['ok'=>false,'message'=>'Ada informasi website yang terlalu panjang.'],422);
     if ($key==='contact_email' && $value!=='' && !filter_var($value,FILTER_VALIDATE_EMAIL)) cms_json(['ok'=>false,'message'=>'Format email tidak valid.'],422);
+    if ($key==='hero_image_url' && $value!=='' && (!filter_var($value,FILTER_VALIDATE_URL) || !preg_match('/^https?:\\/\\//i',$value))) cms_json(['ok'=>false,'message'=>'URL gambar utama harus berupa URL publik HTTP atau HTTPS.'],422);
     if ($key==='whatsapp' && $value!=='' && !preg_match('/^[0-9+() .-]{8,24}$/',$value)) cms_json(['ok'=>false,'message'=>'Format WhatsApp tidak valid. Gunakan kode negara.'],422);
     $st->execute([$key,$value]);
   }
