@@ -1,0 +1,7 @@
+/private/config.php
+/uploads/*
+!/uploads/.htaccess
+*.log
+.env
+.DS_Store
+Thumbs.db
