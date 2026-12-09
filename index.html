@@ -212,7 +212,7 @@ img{max-width:100%}
 <script>
 (function(){
 var menu=document.getElementById('menu'),nav=document.getElementById('navlinks');
-menu.addEventListener('click',function(){var open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',open?'true':'false');menu.textContent=open?'×':'☰';});
+
 nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰';});});
 document.getElementById('year').textContent=new Date().getFullYear();
 var revealItems=document.querySelectorAll('.reveal');
