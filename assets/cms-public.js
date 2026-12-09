@@ -1,56 +1,20 @@
-(function(){
-'use strict';
-const esc=s=>String(s||'');
-const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;};
-const image=(src,alt)=>{if(!src)return null;const i=make('img');i.src=src;i.alt=alt||'';i.loading='lazy';return i;};
-const published=(items,type)=>items.filter(x=>x.type===type&&x.status==='published').sort((a,b)=>(+a.sort_order)-(+b.sort_order));
-function serviceCards(items){
- const list=published(items,'service');if(!list.length)return;
- const grid=document.querySelector('.servicegrid')||document.querySelector('main .content .wrap > .grid');
- if(!grid)return;grid.replaceChildren();
- list.forEach((x,n)=>{
-  const card=make('article',grid.classList.contains('servicegrid')?'service':'card');
-  if(n===0&&grid.classList.contains('servicegrid'))card.classList.add('featured');
-  const tag=make('div','service-no');tag.textContent=(String(n+1).padStart(2,'0')+' / '+(x.category||'SERVICE').toUpperCase());card.append(tag);
-  card.append(make('h3','',x.title),make('p','',x.summary||''));
-  const lines=String(x.body||'').split(/\r?\n/).map(v=>v.trim()).filter(Boolean);
-  if(lines.length){const ul=make('ul');lines.forEach(v=>ul.append(make('li','',v)));card.append(ul);}
-  const link=make('a','', 'Explore service ↗');link.href='contact.html';card.append(link);grid.append(card);
- });
-}
-function prices(items){
- const rows=published(items,'price');const tbody=document.querySelector('.tablewrap tbody');if(!tbody||!rows.length)return;
- tbody.replaceChildren();rows.forEach(x=>{const tr=make('tr');tr.append(make('td','',x.title),make('td','',(x.currency==='USD'?'$':x.currency==='IDR'?'Rp ':'')+x.price),make('td','',x.billing||'By quotation'));tbody.append(tr);});
-}
-function portfolio(items){
- const rows=published(items,'portfolio');const gallery=document.querySelector('#gallery');if(!gallery||!rows.length)return;
- gallery.replaceChildren();rows.forEach((x,n)=>{const card=make('article','project reveal');card.dataset.category=(x.category||'property').toLowerCase().replace(/[^a-z0-9]+/g,'-');const im=image(x.image_path,x.title);if(im)card.append(im);card.append(make('span','index',String(n+1).padStart(2,'0')+' / '+String(rows.length).padStart(2,'0')));const copy=make('div','project-copy');copy.append(make('small','',x.category||'ULLYA Portfolio'),make('h3','',x.title),make('p','',x.summary||x.body||''));card.append(copy);gallery.append(card);});
-}
-function addUpdates(items){
- const rows=published(items,'update');if(!rows.length||document.querySelector('.cms-latest'))return;
- const section=make('section','cms-latest');section.style.cssText='padding:68px 0;background:#eee9dd';
- const wrap=make('div','wrap');const head=make('div','sectionhead');head.append(make('div','eyebrow','News & Insights'),make('h2','','Latest from ULLYA'),make('p','','Announcements, insights and recent updates from our team.'));wrap.append(head);
- const grid=make('div','cms-update-grid');grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px';
- rows.slice(0,6).forEach(x=>{const card=make('article');card.style.cssText='background:#fffdf8;padding:22px;border:1px solid #183a3520';if(x.image_path){const im=image(x.image_path,x.title);im.style.cssText='width:100%;height:145px;object-fit:cover;margin-bottom:14px';card.append(im);}card.append(make('small','eyebrow',x.category||'UPDATE'),make('h3','',x.title),make('p','',x.summary||x.body||''));grid.append(card);});
- wrap.append(grid);section.append(wrap);const footer=document.querySelector('footer');if(footer)footer.parentNode.insertBefore(section,footer);else document.body.append(section);
-}
-function addProducts(items){
- const rows=published(items,'product');if(!rows.length||!document.querySelector('body'))return;
- const section=make('section','cms-products');section.style.cssText='padding:68px 0;background:#fffdf8';
- const wrap=make('div','wrap');wrap.append(make('div','eyebrow','ULLYA Academy & Products'),make('h2','', 'Explore learning programmes'),make('p','', 'Practical resources and learning options for hospitality professionals.'));
- const grid=make('div','cms-product-grid');grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:25px';
- rows.forEach(x=>{const card=make('article');card.style.cssText='padding:22px;border:1px solid #183a3520;background:#f6f2e9';if(x.image_path){const im=image(x.image_path,x.title);im.style.cssText='width:100%;height:160px;object-fit:cover';card.append(im);}card.append(make('small','eyebrow',x.category||'PROGRAMME'),make('h3','',x.title),make('p','',x.summary||''));if(x.price)card.append(make('strong','',(x.currency==='IDR'?'Rp ':'$')+x.price+' '+(x.billing||'')));grid.append(card);});
- wrap.append(grid);section.append(wrap);const footer=document.querySelector('footer');if(footer)footer.parentNode.insertBefore(section,footer);else document.body.append(section);
-}
-function applySettings(settings){
- if(settings.hero_title){const h=document.querySelector('.hero h1');if(h)h.textContent=settings.hero_title;}
- if(settings.hero_description){const p=document.querySelector('.hero .hero-copy,.hero p');if(p)p.textContent=settings.hero_description;}
- if(settings.footer_description){const p=document.querySelector('.footer .footgrid > div p');if(p)p.textContent=settings.footer_description;}
- if(settings.announcement){const bar=make('div','cms-announcement',settings.announcement);bar.style.cssText='background:#c9ad7b;color:#102c27;padding:9px 18px;text-align:center;font:700 11px Manrope,sans-serif';const nav=document.querySelector('.nav');if(nav)nav.parentNode.insertBefore(bar,nav);}
- if(settings.contact_email){document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{a.href='mailto:'+settings.contact_email;a.textContent=settings.contact_email;});}
- if(settings.whatsapp){const number=settings.whatsapp.replace(/[^0-9]/g,'');document.querySelectorAll('a[href*="wa.me"],a[href*="api.whatsapp.com"]').forEach(a=>{a.href='https://wa.me/'+number;});}
-}
-fetch('api/content.php',{credentials:'same-origin',cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
- if(!d||!d.ok)return;const items=d.items||[];applySettings(d.settings||{});serviceCards(items);prices(items);portfolio(items);addProducts(items);addUpdates(items);
-}).catch(()=>{/* GitHub Pages static preview: keep the original content until PHP CMS is hosted. */});
+(()=>{'use strict';
+const el=(t,c,txt)=>{const n=document.createElement(t);if(c)n.className=c;if(txt!==undefined)n.textContent=txt;return n};
+const img=(src,alt)=>{const n=el('img');n.src=src;n.alt=alt||'';n.loading='lazy';n.style.cssText='width:100%;height:190px;object-fit:cover';return n};
+const css=document.createElement('style');css.textContent='.cms-public-section{padding:72px max(22px,calc((100vw - 1180px)/2));background:#f3f0e7;color:#183a32}.cms-public-section:nth-of-type(even){background:#fffdf8}.cms-public-section .cms-kicker{font:700 10px Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#a88955}.cms-public-section h2{font:600 clamp(28px,4vw,42px) "Playfair Display",serif;margin:10px 0 24px}.cms-public-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.cms-public-card{background:#fffdf9;border:1px solid #183a3220;padding:22px;min-width:0}.cms-public-card h3{font:700 17px Manrope,sans-serif;margin:12px 0 7px}.cms-public-card p{font:14px/1.7 "DM Sans",sans-serif;color:#64716a}.cms-public-card .cms-price{font:700 16px Manrope,sans-serif;color:#997b4c;margin-top:14px}.cms-public-card ul{padding-left:18px;color:#64716a;font-size:13px;line-height:1.8}.cms-public-image{width:100%;height:185px;object-fit:cover;margin:-22px -22px 15px;max-width:calc(100% + 44px)}.cms-announcement{background:#c9ad7b;color:#102c27;padding:10px 16px;text-align:center;font:700 11px Manrope,sans-serif}@media(max-width:600px){.cms-public-section{padding:48px 20px}}';document.head.append(css);
+const page=location.pathname.split('/').pop()||'index.html';
+fetch('api/content.php',{credentials:'same-origin',cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d?.ok)return;const items=d.items||[],s=d.settings||{};if(s.announcement){const n=el('div','cms-announcement',s.announcement);document.body.insertBefore(n,document.body.firstChild)}
+const sections=[];
+const add=(types,kicker,title)=>{const rows=items.filter(x=>types.includes(x.type)&&x.status==='published').sort((a,b)=>(+a.sort_order)-(+b.sort_order));if(!rows.length)return;const sec=el('section','cms-public-section');sec.append(el('div','cms-kicker',kicker),el('h2','',title));const grid=el('div','cms-public-grid');rows.forEach(x=>{const card=el('article','cms-public-card');if(x.image_path)card.append(img(x.image_path,x.title));card.append(el('div','cms-kicker',x.category||kicker),el('h3','',x.title));if(x.summary)card.append(el('p','',x.summary));if(x.body){const ul=el('ul');x.body.split(/\r?\n/).filter(Boolean).forEach(line=>ul.append(el('li','',line)));card.append(ul)}if(x.price)card.append(el('div','cms-price',(x.currency==='IDR'?'Rp ':x.currency==='USD'?'$':x.currency+' ')+x.price+(x.billing?' / '+x.billing:'')));grid.append(card)});sec.append(grid);sections.push(sec)};
+if(['index.html','services.html'].includes(page))add(['service'],'ULLYA SERVICES','Solutions for your property');
+if(['index.html','pricing.html'].includes(page))add(['price'],'INVESTMENT & PACKAGES','Clear service packages');
+if(['index.html','portfolio.html'].includes(page))add(['portfolio'],'SELECTED WORK','Portfolio & property highlights');
+if(['index.html','academy.html'].includes(page))add(['product'],'ULLYA ACADEMY','Learning & digital products');
+if(['index.html','about.html','academy.html'].includes(page))add(['update'],'NEWS & INSIGHTS','Latest from ULLYA');
+const footer=document.querySelector('footer');sections.forEach(sec=>footer?footer.parentNode.insertBefore(sec,footer):document.body.append(sec));
+if(s.hero_title){const h=document.querySelector('.hero h1');if(h)h.textContent=s.hero_title}
+if(s.hero_description){const p=document.querySelector('.hero .hero-copy,.hero p');if(p)p.textContent=s.hero_description}
+if(s.contact_email)document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{a.href='mailto:'+s.contact_email;a.textContent=s.contact_email});
+if(s.whatsapp){const n=s.whatsapp.replace(/\D/g,'');document.querySelectorAll('a[href*="wa.me"],a[href*="api.whatsapp.com"]').forEach(a=>a.href='https://wa.me/'+n)}
+}).catch(()=>{});
 })();
