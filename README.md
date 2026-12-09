@@ -79,11 +79,11 @@ The repository now includes a Hostinger-ready CMS foundation:
 4. Copy `private/config.example.php` to `private/config.php` on the server. Fill in the Hostinger database host, database name, database user, database password, and a long random setup key. Keep the `private/` directory protected.
 5. Make sure `api/` and `uploads/` are writable only as required by PHP; keep PHP execution disabled in `uploads/`.
 6. Open `/admin.html`, choose “Aktivasi admin pertama kali”, and create a unique username and password (minimum 12 characters). Setup is intended to run only once.
-7. Test login, create a draft service, upload an image, publish a test update, and verify it appears on the public pages. Remove test content before launch.
-8. Enable HTTPS in hPanel and use the website only over HTTPS.
+8. Test login, create a draft service, upload an image, publish a test update, and verify it appears on the public pages. Remove test content before launch.
+9. Enable HTTPS in hPanel and use the website only over HTTPS.
 
 ### Important deployment boundary
-The GitHub Pages URL is static hosting and cannot execute the PHP API or persist content in MySQL. Until the same site is uploaded to Hostinger and configured, the admin dashboard will show that the CMS is not active and the public website will continue to show its existing static content. The repository does not contain production database credentials or an administrator password.
+The GitHub Pages URL is static hosting and cannot execute the PHP API or persist content in MySQL. Until the same site is uploaded to Hostinger and configured, the admin dashboard will show that the CMS is not active and the public website will continue to show its existing static content. The repository does not contain production database credentials, a default administrator account, or a reusable test PIN. Create the first administrator through the one-time setup screen.
 
 ### CMS content types
 - Services: service title, category, summary and detailed bullet points.
