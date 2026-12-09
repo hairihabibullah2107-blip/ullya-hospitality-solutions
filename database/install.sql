@@ -32,6 +32,3 @@ CREATE TABLE IF NOT EXISTS cms_settings (
  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-
--- Initial test administrator. Change this PIN immediately after first login.
-INSERT IGNORE INTO cms_users (username,password_hash) VALUES ('ullyaadmin','$2y$12$PTrouH3B15KnLnQb1N.14ODO2JCoZpJq/1EHXjTQklRvPLiYnoHgm');
