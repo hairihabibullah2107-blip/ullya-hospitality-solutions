@@ -39,6 +39,24 @@ if ($action === 'setup') {
   $_SESSION['cms_csrf']=bin2hex(random_bytes(32));
   cms_json(['ok'=>true,'username'=>$username,'csrf'=>$_SESSION['cms_csrf']]);
 }
+
+if ($action === 'change_credentials') {
+  if (empty($_SESSION['cms_user_id'])) cms_json(['ok'=>false,'message'=>'Silakan login kembali.'],401);
+  $token = $_SERVER['HTTP_X_CMS_CSRF'] ?? '';
+  if (empty($_SESSION['cms_csrf']) || !hash_equals($_SESSION['cms_csrf'],$token)) cms_json(['ok'=>false,'message'=>'Token keamanan tidak valid.'],403);
+  $username = trim((string)($data['username'] ?? ''));
+  $pin = (string)($data['pin'] ?? '');
+  if (!preg_match('/^[a-zA-Z0-9._-]{4,80}$/',$username) || !preg_match('/^[0-9]{6,12}$/',$pin)) cms_json(['ok'=>false,'message'=>'Username minimal 4 karakter dan PIN harus 6–12 digit angka.'],422);
+  $pdo=cms_db();
+  $check=$pdo->prepare('SELECT id FROM cms_users WHERE username=? AND id<>? LIMIT 1');
+  $check->execute([$username,(int)$_SESSION['cms_user_id']]);
+  if ($check->fetch()) cms_json(['ok'=>false,'message'=>'Username sudah digunakan.'],409);
+  $upd=$pdo->prepare('UPDATE cms_users SET username=?,password_hash=? WHERE id=?');
+  $upd->execute([$username,password_hash($pin,PASSWORD_DEFAULT),(int)$_SESSION['cms_user_id']]);
+  $_SESSION['cms_username']=$username;
+  cms_json(['ok'=>true,'username'=>$username,'message'=>'Username dan PIN berhasil diperbarui.']);
+}
+
 if ($action === 'login') {
   $pdo=cms_db();
   $username=trim((string)($data['username'] ?? ''));
