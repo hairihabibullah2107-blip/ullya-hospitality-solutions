@@ -11,7 +11,7 @@ $toRelative=static function(string $absolute) use ($root): string {
 };
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET') {
   $used=[];
-  foreach($pdo->query('SELECT id,title,image_path FROM cms_items WHERE image_path<>""') as $row) {
+  foreach($pdo->query("SELECT id,title,image_path FROM cms_items WHERE image_path <> ''") as $row) {
     $used[$row['image_path']][]=['type'=>'content','title'=>$row['title']];
   }
   foreach($pdo->query("SELECT setting_value FROM cms_settings WHERE setting_key='hero_image_url'") as $row) {
