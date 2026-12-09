@@ -25,6 +25,7 @@ if ($action==='save_item') {
   $currency=trim((string)($d['currency'] ?? 'USD'));
   $billing=trim((string)($d['billing'] ?? ''));
   $imagePath=trim((string)($d['image_path'] ?? ''));
+  if ($imagePath!=='' && (!preg_match('#^uploads/[0-9]{4}/[0-9]{2}/[a-f0-9]{32}\\.(jpg|png|webp)$#',$imagePath) || !is_file(dirname(__DIR__).'/'.$imagePath))) cms_json(['ok'=>false,'message'=>'Pilih gambar dari upload atau Media Library yang tersedia.'],422);
   if (strlen($title)>190 || strlen($slug)>190 || strlen($category)>120 || strlen($summary)>5000 || strlen($body)>50000 || strlen($price)>100 || strlen($currency)>12 || strlen($billing)>80 || strlen($imagePath)>500) cms_json(['ok'=>false,'message'=>'Ada kolom yang melebihi batas panjang. Periksa kembali isian konten.'],422);
   $fields=[
     $type,$title,$slug,$category,$summary,$body,$price,$currency,$billing,$imagePath,
@@ -55,7 +56,7 @@ if ($action==='save_settings') {
     $value=trim((string)$values[$key]);
     if (strlen($value)>10000) cms_json(['ok'=>false,'message'=>'Ada informasi website yang terlalu panjang.'],422);
     if ($key==='contact_email' && $value!=='' && !filter_var($value,FILTER_VALIDATE_EMAIL)) cms_json(['ok'=>false,'message'=>'Format email tidak valid.'],422);
-    if ($key==='hero_image_url' && $value!=='' && !preg_match('#^uploads/[0-9]{4}/[0-9]{2}/[a-f0-9]{32}\\.(jpg|png|webp)$#',$value)) cms_json(['ok'=>false,'message'=>'Foto utama harus diunggah melalui dashboard.'],422);
+    if ($key==='hero_image_url' && $value!=='' && (!preg_match('#^uploads/[0-9]{4}/[0-9]{2}/[a-f0-9]{32}\\.(jpg|png|webp)$#',$value) || !is_file(dirname(__DIR__).'/'.$value))) cms_json(['ok'=>false,'message'=>'Foto utama harus dipilih dari Media Library atau diunggah melalui dashboard.'],422);
     if ($key==='whatsapp' && $value!=='' && !preg_match('/^[0-9+() .-]{8,24}$/',$value)) cms_json(['ok'=>false,'message'=>'Format WhatsApp tidak valid. Gunakan kode negara.'],422);
     $st->execute([$key,$value]);
   }
