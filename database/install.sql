@@ -8,7 +8,7 @@ CREATE TABLE IF NOT EXISTS cms_users (
 
 CREATE TABLE IF NOT EXISTS cms_items (
  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
- type ENUM('service','price','portfolio','update','product') NOT NULL,
+ type ENUM('service','price','portfolio','update','product','client') NOT NULL,
  title VARCHAR(190) NOT NULL,
  slug VARCHAR(190) NOT NULL,
  category VARCHAR(120) NOT NULL DEFAULT '',
