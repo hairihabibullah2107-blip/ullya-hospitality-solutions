@@ -39,3 +39,19 @@ CREATE TABLE IF NOT EXISTS cms_login_attempts (
  attempted_at DATETIME NOT NULL,
  INDEX idx_login_ip_time (ip_hash,attempted_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+CREATE TABLE IF NOT EXISTS cms_leads (
+ id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+ full_name VARCHAR(120) NOT NULL,
+ email VARCHAR(190) NOT NULL,
+ property_name VARCHAR(190) NOT NULL DEFAULT '',
+ location VARCHAR(190) NOT NULL DEFAULT '',
+ service VARCHAR(190) NOT NULL,
+ message TEXT NOT NULL,
+ status ENUM('new','contacted','qualified','closed') NOT NULL DEFAULT 'new',
+ ip_hash CHAR(64) NOT NULL,
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+ INDEX idx_lead_status_created (status,created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
