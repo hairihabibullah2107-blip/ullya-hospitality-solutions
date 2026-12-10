@@ -9,9 +9,9 @@ function cms_json(array $data, int $status = 200): never {
 }
 function cms_config(): array {
   $file = dirname(__DIR__) . '/private/config.php';
-  if (!is_file($file)) cms_json(['ok'=>false,'code'=>'not_configured','message'=>'CMS belum dikonfigurasi di hosting.'],503);
+  if (!is_file($file)) cms_json(['ok'=>false,'code'=>'not_configured','message'=>'The CMS has not been configured on this hosting account.'],503);
   $cfg = require $file;
-  if (!is_array($cfg)) cms_json(['ok'=>false,'code'=>'bad_config','message'=>'Konfigurasi CMS tidak valid.'],503);
+  if (!is_array($cfg)) cms_json(['ok'=>false,'code'=>'bad_config','message'=>'The CMS configuration is invalid.'],503);
   return $cfg;
 }
 function cms_db(): PDO {
@@ -25,7 +25,7 @@ function cms_db(): PDO {
       [PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC,PDO::ATTR_EMULATE_PREPARES=>false]
     );
   } catch (Throwable $e) {
-    cms_json(['ok'=>false,'code'=>'database_unavailable','message'=>'Database belum tersambung. Periksa konfigurasi MySQL Hostinger.'],503);
+    cms_json(['ok'=>false,'code'=>'database_unavailable','message'=>'The database connection failed. Check your Hostinger MySQL settings.'],503);
   }
   return $pdo;
 }
@@ -38,18 +38,18 @@ function cms_session(): void {
 }
 function cms_require_admin(): void {
   cms_session();
-  if (empty($_SESSION['cms_user_id'])) cms_json(['ok'=>false,'code'=>'unauthorized','message'=>'Silakan masuk sebagai administrator.'],401);
+  if (empty($_SESSION['cms_user_id'])) cms_json(['ok'=>false,'code'=>'unauthorized','message'=>'Please sign in as an administrator.'],401);
 }
 function cms_check_csrf(): void {
   $token = $_SERVER['HTTP_X_CMS_CSRF'] ?? '';
   if (!$token || empty($_SESSION['cms_csrf']) || !hash_equals($_SESSION['cms_csrf'],$token)) {
-    cms_json(['ok'=>false,'message'=>'Sesi keamanan berubah. Muat ulang dashboard dan coba lagi.'],403);
+    cms_json(['ok'=>false,'message'=>'Your security session has changed. Reload the dashboard and try again.'],403);
   }
 }
 function cms_slug(string $value): string {
   $value = strtolower(trim($value));
   $value = preg_replace('/[^a-z0-9]+/','-',$value) ?? '';
-  return trim($value,'-') ?: 'konten';
+  return trim($value,'-') ?: 'content';
 }
 function cms_input(): array {
   $raw = file_get_contents('php://input');
