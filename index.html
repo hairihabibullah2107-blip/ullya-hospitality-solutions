@@ -105,6 +105,20 @@ img{max-width:100%}
 @media(max-width:380px){.brand-lockup .brand-logo{width:156px;max-height:44px}.navin{gap:8px}}
 @media(prefers-reduced-motion:reduce){.brand-logo{transition:none!important}}
 
+
+/* Full-card navigation affordance for service choices */
+.servicegrid .service{position:relative;cursor:pointer;transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.servicegrid .service::after{content:"";position:absolute;right:22px;bottom:22px;width:34px;height:34px;border:1px solid rgba(157,123,72,.38);border-radius:50%;background:rgba(201,173,123,.10);opacity:0;transform:translate(-5px,5px);transition:opacity .25s ease,transform .25s ease;pointer-events:none}
+.servicegrid .service:hover,.servicegrid .service:focus-visible{transform:translateY(-5px);box-shadow:0 16px 34px rgba(16,48,40,.12);border-color:#b99b68;outline:none}
+.servicegrid .service:hover::after,.servicegrid .service:focus-visible::after{opacity:1;transform:translate(0,0)}
+.servicegrid .service:focus-visible{outline:2px solid #b99b68;outline-offset:4px}
+.servicegrid .service>a{position:relative;z-index:2;display:inline-flex;align-items:center;gap:7px;padding:9px 0;font-weight:700;text-decoration:none}
+.servicegrid .service>a::after{content:"";display:inline-block;width:7px;height:7px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);transition:transform .2s ease}
+.servicegrid .service:hover>a::after{transform:translate(3px,-3px) rotate(45deg)}
+.servicegrid .service.featured::after{border-color:rgba(255,255,255,.38);background:rgba(255,255,255,.08)}
+.servicegrid .service:not(:has(a)){cursor:default}
+@media(prefers-reduced-motion:reduce){.servicegrid .service,.servicegrid .service::after,.servicegrid .service>a::after{transition:none!important}}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="assets/ullya-symbol.svg"><meta name="application-name" content="ULLYA Hospitality Solutions"><script type="application/ld+json">
 {
@@ -351,5 +365,25 @@ document.querySelectorAll('.eco-node').forEach(function(btn){btn.addEventListene
  window.addEventListener('resize',updateLogoTheme,{passive:true});
 })();
 </script>
-<script src="assets/cms-public.js" defer></script>
+<script src="assets/cms-public.js" defer>
+/* Make each service tile a full, accessible navigation target */
+(function(){
+ document.querySelectorAll('.servicegrid .service').forEach(function(card){
+  var link=card.querySelector('a[href]');
+  if(!link)return;
+  card.setAttribute('role','link');
+  card.setAttribute('tabindex','0');
+  card.setAttribute('aria-label',(card.querySelector('h3')?.textContent||'Explore service')+' — open details');
+  card.addEventListener('click',function(event){
+   if(event.target.closest('a,button,input,select,textarea,[role="button"]'))return;
+   window.location.href=link.href;
+  });
+  card.addEventListener('keydown',function(event){
+   if(event.target!==card)return;
+   if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href=link.href;}
+  });
+ });
+})();
+
+</script>
 </body></html>
