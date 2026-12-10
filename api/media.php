@@ -15,7 +15,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET') {
     $used[$row['image_path']][]=['type'=>'content','title'=>$row['title']];
   }
   foreach($pdo->query("SELECT setting_value FROM cms_settings WHERE setting_key='hero_image_url'") as $row) {
-    if (!empty($row['setting_value'])) $used[$row['setting_value']][]=['type'=>'setting','title'=>'Foto utama halaman depan'];
+    if (!empty($row['setting_value'])) $used[$row['setting_value']][]=['type'=>'setting','title'=>'Homepage hero image'];
   }
   $files=[];
   $it=new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root,FilesystemIterator::SKIP_DOTS));
