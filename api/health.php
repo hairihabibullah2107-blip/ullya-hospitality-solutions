@@ -17,7 +17,7 @@ if($configOk&&extension_loaded('pdo_mysql')){
   try{
     $pdo=new PDO('mysql:host='.$config['db_host'].';dbname='.$config['db_name'].';charset=utf8mb4',$config['db_user'],$config['db_pass'],[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC]);
     $dbOk=true;
-    $required=['cms_users','cms_items','cms_settings','cms_login_attempts'];
+    $required=['cms_users','cms_items','cms_settings','cms_login_attempts','cms_leads'];
     $found=$pdo->query('SHOW TABLES')->fetchAll(PDO::FETCH_COLUMN);
     $tablesOk=count(array_diff($required,$found))===0;
     if($tablesOk)$adminExists=(int)$pdo->query('SELECT COUNT(*) FROM cms_users')->fetchColumn()>0;
