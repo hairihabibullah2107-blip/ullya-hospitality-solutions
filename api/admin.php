@@ -14,7 +14,7 @@ $d=cms_input();$action=$d['action'] ?? '';
 if ($action==='save_item') {
   $id=(int)($d['id'] ?? 0);
   $type=(string)($d['type'] ?? '');
-  if (!in_array($type,['service','price','portfolio','update','product'],true)) cms_json(['ok'=>false,'message'=>'Jenis konten tidak valid.'],422);
+  if (!in_array($type,['service','price','portfolio','update','product','client'],true)) cms_json(['ok'=>false,'message'=>'Jenis konten tidak valid.'],422);
   $title=trim((string)($d['title'] ?? ''));
   if ($title==='') cms_json(['ok'=>false,'message'=>'Judul wajib diisi.'],422);
   $slug=cms_slug((string)($d['slug'] ?? $title));
