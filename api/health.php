@@ -28,6 +28,6 @@ $add('Database connection',$dbOk,'Check that the database name, username, passwo
 $add('CMS table structure',$tablesOk,'Import database/install.sql through phpMyAdmin if the required tables are missing.');
 $uploadDir=dirname(__DIR__).'/uploads';
 $uploadOk=is_dir($uploadDir)?is_writable($uploadDir):(is_writable(dirname(__DIR__)));
-$add('Upload directory',$uploadOk,'Upload directorys harus dapat ditulisi oleh PHP untuk menyimpan foto.');
+$add('Upload directory',$uploadOk,'The uploads directory must be writable by PHP so images can be stored.');
 $all=true;foreach($checks as $c){if(!$c['ok']){$all=false;break;}}
 echo json_encode(['ok'=>true,'ready'=>$all,'admin_exists'=>$adminExists,'checks'=>$checks],JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);
