@@ -24,7 +24,7 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.3'
-          extensions: pdo_mysql, fileinfo
+          extensions: pdo_mysql, fileinfo, mbstring
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -35,6 +35,7 @@ jobs:
         run: |
           find assets -type f -name '*.js' -print0 | xargs -0 -n1 node --check
           python tests/check_inline_js.py admin.html
+          python tests/check_inline_js.py contact.html
       - name: Audit HTML links and IDs
         run: python tests/check_site.py
 
