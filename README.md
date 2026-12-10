@@ -109,3 +109,14 @@ The GitHub Pages URL is static hosting and cannot execute the PHP API or persist
 - Website information: homepage headline/description, email, WhatsApp, address, footer text and announcement banner.
 
 Uploaded image types are limited to JPEG, PNG and WebP, up to 5 MB per image. The dashboard supports draft/published status, edit and delete operations. Published CMS entries are displayed in the corresponding public-page content sections; the original static page sections remain intact.
+
+
+## Inquiry inbox and client logo management
+
+The CMS now includes two additional publishing workflows:
+- **Client & Brand Logos**: create a `client` content item, upload the approved client logo (JPG/PNG/WebP), and publish it. Published logos appear in the selected relationships section on the homepage, About and Portfolio pages. Only publish real client marks when ULLYA has permission to display them; demo names/logos must not be presented as actual clients.
+- **Inquiry inbox**: the public Contact form posts to `api/inquiry.php`; valid submissions are stored in MySQL and visible to authenticated administrators in **Permintaan Masuk**. Administrators can classify each inquiry as New, Contacted, Qualified or Closed. The public endpoint applies same-origin checking, input validation, a honeypot field and a per-IP submission limit. It does not send email notifications; staff review and reply from the dashboard or their email client.
+
+The database installer includes the `cms_leads` table. If the database was installed before this addition, import the updated `database/install.sql` again (the statements use `CREATE TABLE IF NOT EXISTS`) to add the missing table. The hosting readiness checker now verifies PHP 8.1+, PDO MySQL, fileinfo, mbstring, database connection, CMS tables and upload permissions.
+
+**Important:** these features run only on a PHP + MySQL host such as a configured Hostinger plan. GitHub Pages is a static preview and cannot execute `api/inquiry.php`, `api/leads.php`, or the CMS backend. No live inquiry storage, login, image upload or publishing should be claimed until the site has been installed and end-to-end tested on the hosting account.
