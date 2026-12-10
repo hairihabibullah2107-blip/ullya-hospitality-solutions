@@ -26,6 +26,8 @@ CREATE TABLE IF NOT EXISTS cms_items (
  INDEX idx_slug (slug)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+ALTER TABLE cms_items MODIFY type ENUM('service','price','portfolio','update','product','client') NOT NULL;
+
 CREATE TABLE IF NOT EXISTS cms_settings (
  setting_key VARCHAR(100) NOT NULL PRIMARY KEY,
  setting_value MEDIUMTEXT NULL,
@@ -49,6 +51,7 @@ CREATE TABLE IF NOT EXISTS cms_leads (
  location VARCHAR(190) NOT NULL DEFAULT '',
  service VARCHAR(190) NOT NULL,
  message TEXT NOT NULL,
+ consented_at DATETIME NOT NULL,
  status ENUM('new','contacted','qualified','closed') NOT NULL DEFAULT 'new',
  ip_hash CHAR(64) NOT NULL,
  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
