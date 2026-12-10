@@ -120,3 +120,6 @@ The CMS now includes two additional publishing workflows:
 The database installer includes the `cms_leads` table. If the database was installed before this addition, import the updated `database/install.sql` again (the statements use `CREATE TABLE IF NOT EXISTS`) to add the missing table. The hosting readiness checker now verifies PHP 8.1+, PDO MySQL, fileinfo, mbstring, database connection, CMS tables and upload permissions.
 
 **Important:** these features run only on a PHP + MySQL host such as a configured Hostinger plan. GitHub Pages is a static preview and cannot execute `api/inquiry.php`, `api/leads.php`, or the CMS backend. No live inquiry storage, login, image upload or publishing should be claimed until the site has been installed and end-to-end tested on the hosting account.
+
+
+For non-technical production installation on Hostinger, follow [PANDUAN-HOSTINGER.md](PANDUAN-HOSTINGER.md). The guide uses hPanel File Manager and phpMyAdmin; it does not require XAMPP.
