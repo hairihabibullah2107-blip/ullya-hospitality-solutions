@@ -28,21 +28,21 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET') {
   usort($files,static fn($a,$b)=>$b['modified']<=>$a['modified']);
   cms_json(['ok'=>true,'files'=>$files]);
 }
-if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') cms_json(['ok'=>false,'message'=>'Metode tidak didukung.'],405);
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') cms_json(['ok'=>false,'message'=>'Method not supported.'],405);
 cms_check_csrf();
 $d=cms_input();
-if (($d['action'] ?? '') !== 'delete') cms_json(['ok'=>false,'message'=>'Aksi tidak dikenal.'],400);
+if (($d['action'] ?? '') !== 'delete') cms_json(['ok'=>false,'message'=>'Unknown action.'],400);
 $path=(string)($d['path'] ?? '');
-if (!preg_match('#^uploads/[0-9]{4}/[0-9]{2}/[a-f0-9]{32}\\.(jpg|png|webp)$#',$path)) cms_json(['ok'=>false,'message'=>'Lokasi file tidak valid.'],422);
+if (!preg_match('#^uploads/[0-9]{4}/[0-9]{2}/[a-f0-9]{32}\\.(jpg|png|webp)$#',$path)) cms_json(['ok'=>false,'message'=>'Invalid file path.'],422);
 $check=$pdo->prepare('SELECT COUNT(*) FROM cms_items WHERE image_path=?');
 $check->execute([$path]);
 $inUse=(int)$check->fetchColumn();
 $setting=$pdo->prepare("SELECT COUNT(*) FROM cms_settings WHERE setting_key='hero_image_url' AND setting_value=?");
 $setting->execute([$path]);
 $inUse+=(int)$setting->fetchColumn();
-if ($inUse>0) cms_json(['ok'=>false,'message'=>'Foto sedang digunakan oleh konten website. Ganti atau lepaskan foto tersebut sebelum menghapusnya.'],409);
+if ($inUse>0) cms_json(['ok'=>false,'message'=>'This image is currently used on the website. Replace or unlink it before deleting the file.'],409);
 $absolute=dirname(__DIR__).'/'.$path;
 $real=realpath($absolute);
-if (!$real || !str_starts_with($real,$root.DIRECTORY_SEPARATOR) || !is_file($real)) cms_json(['ok'=>false,'message'=>'File tidak ditemukan.'],404);
-if (!unlink($real)) cms_json(['ok'=>false,'message'=>'File tidak dapat dihapus. Periksa izin folder uploads.'],500);
-cms_json(['ok'=>true,'message'=>'Foto berhasil dihapus dari Media Library.']);
+if (!$real || !str_starts_with($real,$root.DIRECTORY_SEPARATOR) || !is_file($real)) cms_json(['ok'=>false,'message'=>'File not found.'],404);
+if (!unlink($real)) cms_json(['ok'=>false,'message'=>'Could not delete the file. Check the uploads directory permissions.'],500);
+cms_json(['ok'=>true,'message'=>'Image deleted from the Media Library.']);
