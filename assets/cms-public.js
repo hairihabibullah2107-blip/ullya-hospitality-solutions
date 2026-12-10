@@ -100,8 +100,8 @@ if(s.whatsapp){const n=s.whatsapp.replace(/\D/g,'');document.querySelectorAll('a
  const style=document.createElement('style');
  style.textContent=`
  .ullya-emblem{width:19px;height:19px;display:inline-block;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
- .navlinks a{display:inline-flex;align-items:center;gap:8px}.navlinks .ullya-emblem{width:15px;height:15px;color:#a88955;opacity:.92;transition:transform .25s ease,color .25s ease}
- .navlinks a:hover .ullya-emblem{transform:translateY(-2px) rotate(-5deg);color:#c9ad7b}
+ .navlinks a,.links a{display:inline-flex;align-items:center;gap:8px}.navlinks .ullya-emblem,.links .ullya-emblem{width:15px;height:15px;color:#a88955;opacity:.92;transition:transform .25s ease,color .25s ease}
+ .navlinks a:hover .ullya-emblem,.links a:hover .ullya-emblem{transform:translateY(-2px) rotate(-5deg);color:#c9ad7b}
  .menu .ullya-emblem{width:23px;height:23px;transition:transform .3s ease}.menu[aria-expanded="true"] .ullya-emblem{transform:rotate(90deg)}
  .choice-icon{border-radius:11px!important;width:42px!important;height:42px!important;display:grid!important;place-items:center!important;background:linear-gradient(145deg,#f5f0e5,#e8e0cf)!important;border:1px solid #c9ad7b55!important;box-shadow:0 4px 12px #183a3210}
  .choice-icon .ullya-emblem{width:23px;height:23px;color:#997b4c;stroke-width:1.65}
@@ -109,15 +109,15 @@ if(s.whatsapp){const n=s.whatsapp.replace(/\D/g,'');document.querySelectorAll('a
  .ullya-card-emblem .ullya-emblem{width:23px;height:23px}
  .admin-lock .ullya-emblem,.cms-admin-shortcut .ullya-emblem{width:14px;height:14px;opacity:.55}
  .ullya-icon-link{gap:8px}
- @media(max-width:700px){.navlinks a{gap:10px}.navlinks .ullya-emblem{width:17px;height:17px}}
+ @media(max-width:700px){.navlinks a,.links a{gap:10px}.navlinks .ullya-emblem,.links .ullya-emblem{width:17px;height:17px}}
  `;
  document.head.append(style);
  const navMap=[['index.html','home'],['#solutions','services'],['#ecosystem','tech'],['#process','services'],['academy.html','academy'],['about.html','about'],['services.html','services'],['pricing.html','pricing'],['portfolio.html','portfolio'],['contact.html','contact']];
- document.querySelectorAll('.navlinks a').forEach(a=>{
+ document.querySelectorAll('.navlinks a,.links a').forEach(a=>{
   if(a.querySelector('.ullya-emblem'))return;
   const href=a.getAttribute('href')||'',label=(a.textContent||'').toLowerCase();
   let key=navMap.find(([h])=>href===h)?.[1];
-  if(!key){if(/solution|service/.test(label))key='services';else if(/technolog|ecosystem/.test(label))key='tech';else if(/process|how it works/.test(label))key='services';else if(/academy|learn/.test(label))key='academy';else if(/about/.test(label))key='about';else if(/price/.test(label))key='pricing';else if(/portfolio|demo/.test(label))key='portfolio';else if(/contact|consult/.test(label))key='contact'}
+  if(!key){if(/home/.test(label))key='home';else if(/solution|service/.test(label))key='services';else if(/technolog|ecosystem/.test(label))key='tech';else if(/process|how it works/.test(label))key='services';else if(/academy|learn/.test(label))key='academy';else if(/about/.test(label))key='about';else if(/price/.test(label))key='pricing';else if(/portfolio|demo/.test(label))key='portfolio';else if(/contact|consult/.test(label))key='contact'}
   if(key)a.prepend(svg(key));
  });
  document.querySelectorAll('button.menu').forEach(b=>{b.textContent='';b.append(svg('menu'));b.setAttribute('aria-label','Toggle navigation')});
