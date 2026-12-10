@@ -35,10 +35,19 @@ var translations={
 var languageOptions=[['en','English'],['id','Bahasa Indonesia']];
 var saved='en';try{saved=localStorage.getItem('ullya-language-static')||'en'}catch(e){}
 var current='en',originals=new WeakMap();
-function translateString(value,lang){
+function escapeRegExp(value){return value.replace(/[.*+?^${}()|[\]\\]/g,'\\function translateString(value,lang){
  if(lang==='en')return value;
  var result=value;
  Object.keys(translations).sort(function(a,b){return b.length-a.length}).forEach(function(key){result=result.split(key).join(translations[key])});
+ return result;
+}')}
+function translateString(value,lang){
+ if(lang==='en')return value;
+ var result=value;
+ Object.keys(translations).sort(function(a,b){return b.length-a.length}).forEach(function(key){
+  var re=new RegExp(escapeRegExp(key),'gi');
+  result=result.replace(re,translations[key]);
+ });
  return result;
 }
 function processNode(node,lang){
@@ -71,8 +80,8 @@ function applyLanguage(lang){
  if(select&&select.value!==lang)select.value=lang;
 }
 function install(){
- var nav=document.querySelector('.navin');
- if(!nav)return;
+ var nav=document.querySelector('.navin')||document.querySelector('header nav')||document.querySelector('header');
+ if(!nav){applyLanguage(saved);return;}
  if(!document.querySelector('.ullya-language-tools')){
   var style=document.createElement('style');
   style.textContent='.ullya-language-tools{display:flex;align-items:center;flex:0 0 auto;margin-left:2px}.ullya-language-tools .language-control{display:flex;align-items:center;gap:7px;height:38px;padding:0 10px;border:1px solid rgba(24,58,53,.17);border-radius:4px;background:rgba(255,253,248,.9);color:#183a35}.ullya-language-tools svg{width:15px;height:15px;stroke:#997b4c;flex:none}.ullya-language-tools select{appearance:auto;max-width:145px;min-width:100px;border:0;outline:0;background:transparent;color:#183a35;font:600 11px DM Sans,Arial,sans-serif;cursor:pointer}@media(max-width:900px){.ullya-language-tools{width:auto;margin:8px 0 12px;order:4}.ullya-language-tools .language-control{height:40px}.ullya-language-tools select{max-width:180px;min-width:130px}}';
