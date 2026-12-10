@@ -35,18 +35,19 @@ var translations={
 var languageOptions=[['en','English'],['id','Bahasa Indonesia']];
 var saved='en';try{saved=localStorage.getItem('ullya-language-static')||'en'}catch(e){}
 var current='en',originals=new WeakMap();
-function escapeRegExp(value){return value.replace(/[.*+?^${}()|[\]\\]/g,'\\function translateString(value,lang){
- if(lang==='en')return value;
- var result=value;
- Object.keys(translations).sort(function(a,b){return b.length-a.length}).forEach(function(key){result=result.split(key).join(translations[key])});
- return result;
-}')}
+function replaceInsensitive(source,needle,replacement){
+ var lower=source.toLowerCase(),find=needle.toLowerCase(),out='',cursor=0,index;
+ while((index=lower.indexOf(find,cursor))!==-1){
+  out+=source.slice(cursor,index)+replacement;
+  cursor=index+needle.length;
+ }
+ return out+source.slice(cursor);
+}
 function translateString(value,lang){
  if(lang==='en')return value;
  var result=value;
  Object.keys(translations).sort(function(a,b){return b.length-a.length}).forEach(function(key){
-  var re=new RegExp(escapeRegExp(key),'gi');
-  result=result.replace(re,translations[key]);
+  result=replaceInsensitive(result,key,translations[key]);
  });
  return result;
 }
