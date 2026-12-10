@@ -7,6 +7,7 @@ $add=static function(string $label,bool $ok,string $detail) use (&$checks): void
 $add('Versi PHP',PHP_VERSION_ID>=80100,'PHP '.PHP_VERSION.' · minimal 8.1');
 $add('Driver PDO MySQL',extension_loaded('pdo_mysql'),'Diperlukan untuk menghubungkan database MySQL/MariaDB.');
 $add('Ekstensi fileinfo',extension_loaded('fileinfo'),'Diperlukan untuk memeriksa format file gambar yang diunggah.');
+$add('Ekstensi mbstring',extension_loaded('mbstring'),'Diperlukan untuk validasi karakter dan panjang pesan inquiry multibahasa.');
 $configFile=dirname(__DIR__).'/private/config.php';
 $config=null;
 if(is_file($configFile)){try{$config=require $configFile;}catch(Throwable $e){$config=null;}}
