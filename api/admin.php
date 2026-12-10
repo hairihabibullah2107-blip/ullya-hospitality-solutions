@@ -25,7 +25,7 @@ if ($action==='save_item') {
   $currency=trim((string)($d['currency'] ?? 'USD'));
   $billing=trim((string)($d['billing'] ?? ''));
   $imagePath=trim((string)($d['image_path'] ?? ''));
-  if ($imagePath!=='' && (!preg_match('#^uploads/[0-9]{4}/[0-9]{2}/[a-f0-9]{32}\\.(jpg|png|webp)$#',$imagePath) || !is_file(dirname(__DIR__).'/'.$imagePath))) cms_json(['ok'=>false,'message'=>'Pilih gambar dari upload atau Media Library yang tersedia.'],422);
+  if (($type==='client' && $imagePath==='') || ($imagePath!=='' && (!preg_match('#^uploads/[0-9]{4}/[0-9]{2}/[a-f0-9]{32}\\.(jpg|png|webp)$#',$imagePath) || !is_file(dirname(__DIR__).'/'.$imagePath)))) cms_json(['ok'=>false,'message'=>$type==='client'?'Logo klien wajib diunggah sebelum dipublikasikan.':'Pilih gambar dari upload atau Media Library yang tersedia.'],422);
   if (strlen($title)>190 || strlen($slug)>190 || strlen($category)>120 || strlen($summary)>5000 || strlen($body)>50000 || strlen($price)>100 || strlen($currency)>12 || strlen($billing)>80 || strlen($imagePath)>500) cms_json(['ok'=>false,'message'=>'Ada kolom yang melebihi batas panjang. Periksa kembali isian konten.'],422);
   $fields=[
     $type,$title,$slug,$category,$summary,$body,$price,$currency,$billing,$imagePath,
